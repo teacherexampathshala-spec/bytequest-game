@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ByteQuest // World 1: Hardware Lab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="cyber">
+
+  <div class="app-shell">
+
+    <!-- VIEW 1: WORLD 1 LEVEL SELECT MAP -->
+    <div id="view-menu">
+      <header class="hud" style="margin-bottom: 10px;">
+        <div class="brand">
+          <span class="level-pill">WORLD 1</span>
+          <div class="brand-title">
+            <h1>ByteQuest</h1>
+            <p>CS Hardware Lab</p>
+          </div>
+        </div>
+        <div class="hud-stats">
+          <div class="stat-chip score">★ <span id="total-stars-val">0</span> / <span id="max-stars-val">6</span></div>
+          <button class="icon-btn sound-toggle-btn" onclick="BQ.toggleSound()" title="Toggle Sound">🔊</button>
+        </div>
+      </header>
+
+      <div class="theme-bar" style="margin-bottom: 10px;">
+        <span>RGB Rig Theme:</span>
+        <div class="theme-pills">
+          <button class="theme-btn active" data-theme-id="cyber" onclick="BQ.selectTheme('cyber')">Cyan</button>
+          <button class="theme-btn locked" data-theme-id="synth" onclick="BQ.selectTheme('synth')">🔒 Synth (1★)</button>
+          <button class="theme-btn locked" data-theme-id="matrix" onclick="BQ.selectTheme('matrix')">🔒 Matrix (3★)</button>
+        </div>
+      </div>
+
+      <section class="hero-banner" style="margin-bottom: 12px;">
+        <span class="world-tag">Chapter 01 • PC Fundamentals</span>
+        <h2>Hardware Lab</h2>
+        <p>Assemble gaming rigs, wire external I/O ports, and master how real computers work—one build at a time.</p>
+      </section>
+
+      <div class="map-grid" id="map-grid"></div>
+    </div>
+
+    <!-- VIEW 2: ACTIVE GAMEPLAY ARENA -->
+    <div id="view-game" class="hidden">
+      <header class="hud" style="margin-bottom: 10px;">
+        <div class="brand">
+          <button class="icon-btn" onclick="BQ.openMenu()">← Map</button>
+          <span class="level-pill" id="hud-lvl-pill">LVL 01</span>
+          <div class="brand-title">
+            <h1 id="hud-lvl-title">Core Hardware</h1>
+            <p id="hud-lvl-sub">Inside the PC Chassis</p>
+          </div>
+        </div>
+        <div class="hud-stats">
+          <div class="stat-chip score">★ <span id="score-val">0</span></div>
+          <div class="stat-chip streak">⚡ x<span id="streak-val">0</span></div>
+          <button class="icon-btn sound-toggle-btn" onclick="BQ.toggleSound()" title="Toggle Sound">🔊</button>
+          <button class="icon-btn" onclick="BQ.restartLevel()" title="Restart">↻</button>
+        </div>
+      </header>
+
+      <div class="ai-toast" id="ai-toast" style="margin-bottom: 10px;">
+        <svg class="ai-avatar" viewBox="0 0 40 40" fill="none">
+          <rect x="6" y="10" width="28" height="22" rx="7" fill="#0f172a" stroke="#00f0ff" stroke-width="2"/>
+          <line x1="20" y1="4" x2="20" y2="10" stroke="#00f0ff" stroke-width="2"/>
+          <circle cx="20" cy="4" r="2.5" fill="#7c3aed"/>
+          <circle cx="15" cy="20" r="2.6" fill="#00f0ff"/>
+          <circle cx="25" cy="20" r="2.6" fill="#00f0ff"/>
+          <path d="M15 26 Q20 29 25 26" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <div class="ai-text" id="ai-text">Tap any part below, then tap its matching bay!</div>
+      </div>
+
+      <!-- Standard Hardware Assembly Stage -->
+      <main class="workspace" id="assembly-stage">
+        <section class="cabinet-panel" id="cabinet-panel">
+          <div class="rgb-strip"></div>
+          <div>
+            <div class="cabinet-top">
+              <span class="cabinet-label" id="cabinet-label">ATX RGB CHASSIS // BAY</span>
+              <div class="status-group">
+                <span id="power-label">STANDBY</span>
+                <span class="led"></span>
+              </div>
+            </div>
+            <div class="slots-grid" id="slots-grid"></div>
+          </div>
+          <button class="btn-boot" id="btn-boot" onclick="BQ.powerOnRig()">
+            Install All Parts to Boot
+          </button>
+        </section>
+
+        <section class="dock-panel">
+          <div class="dock-header">
+            <h2 id="dock-title">Hardware Tray</h2>
+            <span class="dock-count" id="dock-count">0 / 5 Installed</span>
+          </div>
+          <div class="parts-grid" id="parts-grid"></div>
+        </section>
+      </main>
+
+      <!-- Custom Mini-Game Stage (For Arcade/Boss Levels like Level 3+) -->
+      <main id="custom-stage" class="hidden"></main>
+    </div>
+
+  </div>
+
+  <!-- VICTORY MODAL -->
+  <div class="modal-backdrop" id="win-modal">
+    <div class="modal-box">
+      <div class="stars-row">
+        <span class="star" id="s1">★</span>
+        <span class="star" id="s2">★</span>
+        <span class="star" id="s3">★</span>
+      </div>
+      <div class="rank-tag" id="rank-tag">SILICON ARCHITECT</div>
+      <h2 id="modal-headline">RIG ONLINE!</h2>
+
+      <div class="bios-terminal" id="bios-terminal"></div>
+      <div class="unlock-notice" id="unlock-notice"></div>
+
+      <div class="modal-stats">
+        <div class="m-stat"><strong id="m-score">0</strong><span>Score</span></div>
+        <div class="m-stat"><strong id="m-acc">100%</strong><span>Accuracy</span></div>
+        <div class="m-stat"><strong id="m-mistakes">0</strong><span>Errors</span></div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-primary" id="btn-modal-primary" onclick="BQ.handleModalNext()">NEXT LEVEL →</button>
+        <button class="btn-secondary" onclick="BQ.restartLevel()">↻ REPLAY LEVEL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core Scripts -->
+  <script src="art.js"></script>
+  <script src="engine.js"></script>
+
+  <!-- Plug-in Level Modules (Add level3.js, level4.js here later) -->
+  <script src="level1.js"></script>
+  <script src="level2.js"></script>
+
+  <script>BQ.boot();</script>
+</body>
+</html>
