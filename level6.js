@@ -337,8 +337,8 @@ BQ.registerLevel({
     const BASE_LOAD_W = 50; // Motherboard + Case Fans + Cooler baseline draw
     const CATS = [
       { id: 'cpu', label: 'CPU', title: 'Processor (Encoding + Game Logic)' },
-      { id: 'gpu', label: 'GPU', title: 'Graphics Card (1080p60 + NVENC)' },
-      { id: 'ram', label: 'RAM', title: 'Memory (Game + OBS + Chat)' },
+      { id: 'gpu', label: 'GPU', title: 'Graphics Card (1080p60 + HW Encoder)' },
+      { id: 'ram', label: 'RAM', title: 'Memory (Game + Stream App + Chat)' },
       { id: 'ssd', label: 'SSD', title: 'Storage (Load Speed + VOD Capture)' },
       { id: 'psu', label: 'PSU', title: 'Power Supply (Wattage Safety)' }
     ];
@@ -346,17 +346,17 @@ BQ.registerLevel({
     // Game-balanced build options (tier 1 = trap/entry, tier 2 = balanced sweet spot, tier 3 = overkill/pro)
     const OPTIONS = {
       cpu: [
-        { id: 'cpu1', tier: 1, tag: 'Entry', name: '4-Core Budget CPU', cost: 110, watts: 65, score: 10, desc: 'Chokes when running Game + OBS together.' },
+        { id: 'cpu1', tier: 1, tag: 'Entry', name: '4-Core Budget CPU', cost: 110, watts: 65, score: 10, desc: 'Chokes when running Game + Stream App together.' },
         { id: 'cpu2', tier: 2, tag: 'Balanced', name: '6-Core Stream CPU', cost: 220, watts: 95, score: 22, desc: 'Smooth multitasking & steady 60fps stream.' },
         { id: 'cpu3', tier: 3, tag: 'Pro', name: '12-Core Creator CPU', cost: 390, watts: 145, score: 26, desc: 'Huge muscle, eats almost 40% of budget.' }
       ],
       gpu: [
         { id: 'gpu1', tier: 1, tag: 'Entry', name: 'Basic 2GB Video Card', cost: 140, watts: 75, score: 8, desc: 'Struggles past 30fps — severe visual lag.' },
-        { id: 'gpu2', tier: 2, tag: 'Balanced', name: 'RTX 1080p60 GPU', cost: 410, watts: 210, score: 30, desc: 'Dedicated stream encoder + crisp 1080p60.' },
-        { id: 'gpu3', tier: 3, tag: 'Pro', name: 'RTX 4K Ultra Beast', cost: 690, watts: 320, score: 36, desc: 'Massive power draw — instant budget breaker!' }
+        { id: 'gpu2', tier: 2, tag: 'Balanced', name: 'Pro 1080p60 GPU', cost: 410, watts: 210, score: 30, desc: 'Dedicated stream encoder + crisp 1080p60.' },
+        { id: 'gpu3', tier: 3, tag: 'Pro', name: 'Ultra 4K Beast GPU', cost: 690, watts: 320, score: 36, desc: 'Massive power draw — instant budget breaker!' }
       ],
       ram: [
-        { id: 'ram1', tier: 1, tag: 'Entry', name: '8 GB Single-Channel', cost: 40, watts: 8, score: 6, desc: 'Stutters hard with Game + OBS + browser.' },
+        { id: 'ram1', tier: 1, tag: 'Entry', name: '8 GB Single-Channel', cost: 40, watts: 8, score: 6, desc: 'Stutters hard with Game + Stream App + browser.' },
         { id: 'ram2', tier: 2, tag: 'Balanced', name: '16 GB Dual-Channel', cost: 90, watts: 12, score: 16, desc: 'Zero stutter for live streaming + chat.' },
         { id: 'ram3', tier: 3, tag: 'Pro', name: '32 GB RGB DDR5 Kit', cost: 150, watts: 16, score: 22, desc: 'Extra headroom for edits & heavy overlays.' }
       ],
@@ -367,8 +367,8 @@ BQ.registerLevel({
       ],
       psu: [
         { id: 'psu1', tier: 1, tag: 'Risky', name: '350W Basic PSU', cost: 45, watts: 0, cap: 350, score: 0, desc: 'Cheap — shuts down under gaming load!' },
-        { id: 'psu2', tier: 2, tag: 'Balanced', name: '650W 80+ Gold PSU', cost: 100, watts: 0, cap: 650, score: 8, desc: 'Clean voltage & strong safety headroom.' },
-        { id: 'psu3', tier: 3, tag: 'Overkill', name: '1000W Platinum PSU', cost: 210, watts: 0, cap: 1000, score: 8, desc: 'Rock solid, but overkill for this rig.' }
+        { id: 'psu2', tier: 2, tag: 'Balanced', name: '650W High-Efficiency PSU', cost: 100, watts: 0, cap: 650, score: 8, desc: 'Clean voltage & strong safety headroom.' },
+        { id: 'psu3', tier: 3, tag: 'Overkill', name: '1000W Ultra Modular PSU', cost: 210, watts: 0, cap: 1000, score: 8, desc: 'Rock solid, but overkill for this rig.' }
       ]
     };
 
@@ -686,7 +686,7 @@ BQ.registerLevel({
         issueCats.add('psu');
       }
       if (picked.cpu.tier < 2) {
-        issues.push('✕ CPU Bottleneck! 4-Core chokes on Game + OBS encoding');
+        issues.push('✕ CPU Bottleneck! 4-Core chokes on Game + Stream App encoding');
         issueCats.add('cpu');
       }
       if (picked.gpu.tier < 2) {
