@@ -3,7 +3,7 @@ BQ.registerLevel({
   id: 'l4',
   num: '04',
   title: 'Gaming Upgrade',
-  subtitle: 'Cooling, Airflow & RTX GPU',
+  subtitle: 'Cooling, Airflow & Pro GPU',
   mapDesc: 'Stop thermal throttling! Build in the right order to hit 165 FPS.',
   type: 'custom',
   introToast: 'CPU is overheating at 94°C! Upgrade cooling & GPU in the right order.',
@@ -380,8 +380,8 @@ BQ.registerLevel({
       },
       {
         id: 'gpu',
-        name: 'RTX Gaming GPU',
-        tag: 'Dual-Fan Graphics',
+        name: 'Dual-Fan Pro GPU',
+        tag: 'High-Speed Graphics',
         target: 'pcie-slot',
         requires: null,
         winMsg: 'Locked into PCIe x16! FPS spiked—now feed it steady 8-Pin PCIe power.',
@@ -393,7 +393,7 @@ BQ.registerLevel({
         tag: 'GPU Direct Power',
         target: 'power-slot',
         requires: 'gpu',
-        reqMsg: 'No GPU detected! Install the RTX GPU into PCIe x16 before plugging power.',
+        reqMsg: 'No GPU detected! Install the Pro GPU into PCIe x16 before plugging power.',
         winMsg: 'Full boost unlocked! Dedicated PCIe power feeds the GPU safely at 165 FPS.',
         wrongMsg: 'Wrong port! Plug the 8-Pin Cable into the GPU Power Header.'
       },
@@ -459,7 +459,7 @@ BQ.registerLevel({
             <div class="l4-slot wide" id="l4-slot-pcie-slot">
               <div class="l4-slot-text">
                 <div class="l4-slot-title">+ PCIe x16 Slot</div>
-                <div class="l4-slot-sub">High-speed Dual-Fan RTX GPU lane</div>
+                <div class="l4-slot-sub">High-speed Dual-Fan Pro GPU lane</div>
               </div>
             </div>
           </div>
@@ -593,7 +593,7 @@ BQ.registerLevel({
         el.innerHTML = `
           <div class="l4-slot-svg">${ART.gpu}</div>
           <div class="l4-slot-text">
-            <div class="l4-slot-title">Dual-Fan RTX GPU</div>
+            <div class="l4-slot-title">Dual-Fan Pro GPU</div>
             <span class="l4-step-pill">● PCIe x16</span>
           </div>`;
         if (!installed.cable) {
@@ -690,7 +690,7 @@ BQ.registerLevel({
             if (destroyed) return;
             api.finish(PARTS.length, 'BENCHMARK CRUSHED!', [
               `> PEAK CPU TEMP... ${temp}°C (DOWN FROM 94°C)`,
-              '> RTX GPU 8-PIN... FULL BOOST [OK]',
+              '> PRO GPU 8-PIN... FULL BOOST [OK]',
               '> 1440p RAY TRACING... 165 FPS LOCKED',
               '> NEXT UP: LEVEL 5 PC DOCTOR DIAGNOSTICS'
             ]);
