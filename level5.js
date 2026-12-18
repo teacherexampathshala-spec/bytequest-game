@@ -401,9 +401,9 @@ BQ.registerLevel({
     // Part Metadata (Maps parts to motherboard debug LEDs)
     const PART_INFO = {
       psu: { name: '750W PSU', led: 'pwr', bayLabel: 'Power Shroud', wide: true, spareTag: 'New • Tested 12V' },
-      cpu: { name: 'CPU Core', led: 'cpu', bayLabel: 'AM5 Socket', wide: false, spareTag: 'New • Sealed Die' },
+      cpu: { name: 'CPU Core', led: 'cpu', bayLabel: 'CPU Socket', wide: false, spareTag: 'New • Sealed Die' },
       ram: { name: 'DDR5 RAM', led: 'ram', bayLabel: 'DIMM Slot', wide: false, spareTag: 'New • Matched Stick' },
-      gpu: { name: 'RTX GPU', led: 'vga', bayLabel: 'PCIe x16 Slot', wide: false, spareTag: 'New • Dual-Fan' },
+      gpu: { name: 'Gaming GPU', led: 'vga', bayLabel: 'PCIe x16 Slot', wide: false, spareTag: 'New • Dual-Fan' },
       ssd: { name: 'NVMe SSD', led: 'boot', bayLabel: 'M.2 Boot Bay', wide: false, spareTag: 'New • OS Ready' }
     };
 
@@ -479,7 +479,7 @@ BQ.registerLevel({
         <path d="M56 24 H60 M56 30 H60 M56 36 H60" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round"/></svg>`;
     }
 
-    // 3 Randomized Real-World BIOS Diagnostic Scenarios (AMI-style beep codes)
+    // 3 Randomized Real-World BIOS Diagnostic Scenarios (Standard BIOS beep codes)
     const SCENARIOS = [
       {
         code: 'CASE A // NO POST & NO BOOT',
@@ -493,7 +493,7 @@ BQ.registerLevel({
         healthyNotes: {
           psu: 'PSU is healthy — 12.0V rail steady & fan spinning normally.',
           cpu: 'CPU is healthy — temps steady at 59°C, no core error LED.',
-          gpu: 'RTX GPU is healthy — VGA LED is green & fans spin cleanly.'
+          gpu: 'Gaming GPU is healthy — VGA LED is green & fans spin cleanly.'
         },
         decoys: ['gpu', 'psu']
       },
@@ -524,7 +524,7 @@ BQ.registerLevel({
         ],
         healthyNotes: {
           cpu: 'CPU is healthy — cores respond cleanly on standby test.',
-          gpu: 'RTX GPU is healthy — PCIe link intact, fans unobstructed.',
+          gpu: 'Gaming GPU is healthy — PCIe link intact, fans unobstructed.',
           ssd: 'NVMe SSD is healthy — drive detected normally in storage bay.'
         },
         decoys: ['cpu', 'ssd']
