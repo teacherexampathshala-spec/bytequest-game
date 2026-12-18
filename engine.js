@@ -4,7 +4,7 @@ window.BQ = (() => {
     { id: 'l1', num: '01', title: 'Core Hardware', mapDesc: 'Install Motherboard, CPU, RGB RAM, NVMe SSD & PSU inside the rig.', playable: false },
     { id: 'l2', num: '02', title: 'Rear I/O Ports', mapDesc: 'Wire the 4K Monitor, Keyboard, LAN Ethernet, Headset & AC Power.', playable: false },
     { id: 'l3', num: '03', title: 'I/O Speed Sorter', mapDesc: 'Arcade mode: Sort falling Input vs. Output devices before time runs out.', playable: false },
-    { id: 'l4', num: '04', title: 'Gaming Upgrade', mapDesc: 'Install a Dual-Fan RTX GPU, Liquid Cooler & Thermal Paste.', playable: false },
+    { id: 'l4', num: '04', title: 'Gaming Upgrade', mapDesc: 'Install a Dual-Fan Pro GPU, Liquid Cooler & Thermal Paste.', playable: false },
     { id: 'l5', num: '05', title: 'PC Doctor', mapDesc: 'Diagnose BIOS beep codes and swap out 2 faulty components.', playable: false },
     { id: 'l6', num: '06', title: 'BOSS: Streamer PC', mapDesc: 'Build a balanced streaming rig under a strict budget cap.', playable: false }
   ];
